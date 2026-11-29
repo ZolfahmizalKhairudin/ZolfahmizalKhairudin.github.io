@@ -14,7 +14,7 @@
   html, body { background: #07080b; }
   :root {
     --ink: #07080b; --card: #111318; --text: #eef1f5; --mute: #9aa2ad; --line: rgba(238,241,245,.12);
-    --accent: #7ce8d8;
+    --accent: #ff5a4f;
     --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
     --serif: "Instrument Serif", Georgia, serif;
     --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -131,7 +131,7 @@
   .steps ul li + li { margin-top: 4px; }
   .map { display: block; width: 100%; height: 100%; min-height: 0; }
   .map .land path { fill: rgba(238,241,245,.045); stroke: rgba(238,241,245,.16); stroke-width: 1; stroke-linejoin: round; }
-  .map .land .home { fill: rgba(124,232,216,.07); stroke: rgba(124,232,216,.3); }
+  .map .land .home { fill: rgba(255,90,79,.07); stroke: rgba(255,90,79,.3); }
   .map .land .tha { fill: rgba(238,241,245,.02); stroke: rgba(238,241,245,.1); }
   .map .land-l text { fill: rgba(238,241,245,.32); font: 400 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
   .map .credit { fill: rgba(238,241,245,.3); font: 400 10px var(--mono); }
@@ -533,7 +533,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1;
     for (let k = 0; k < LEVELS; k++) {
       const L = 0.22 + k * 0.05, major = k % 3 === 0;
-      ctx.strokeStyle = major ? 'rgba(124,232,216,0.16)' : 'rgba(238,241,245,0.07)';
+      ctx.strokeStyle = major ? 'rgba(255,90,79,0.16)' : 'rgba(238,241,245,0.07)';
       ctx.beginPath();
       for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
         const a = field[j * cols + i], b = field[j * cols + i + 1], c = field[(j + 1) * cols + i + 1], d = field[(j + 1) * cols + i];

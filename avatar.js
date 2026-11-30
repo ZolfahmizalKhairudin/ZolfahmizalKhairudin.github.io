@@ -3,6 +3,8 @@ import * as THREE from './vendor/three/three.module.min.js';
 
 const box = document.querySelector('.avatar');
 const canvas = box && box.querySelector('canvas');
+const poke = box && box.querySelector('.poke');   // a real button over the avatar, so keyboard users can poke too
+const paused = () => document.documentElement.classList.contains('motion-off');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function noWebGL() { document.documentElement.classList.add('no-3d'); }
@@ -177,7 +179,7 @@ function start() {
   };
 
   if (still) {
-    box.addEventListener('pointerdown', countClick);
+    poke.addEventListener('click', countClick);
     pivot.rotation.set(0.04, -0.25, 0); body.rotation.y = -0.08; renderer.render(scene, camera);
     addEventListener('zol:egg', () => {
       egg.visible = true; egg.scale.z = 1;
@@ -202,7 +204,7 @@ function start() {
 
   // click: a happy hop
   let hopV = 0, hopY = 0;
-  box.addEventListener('pointerdown', () => { if (!countClick() && hopY <= 0.001 && face.target === 0) hopV = 0.06; });
+  poke.addEventListener('click', () => { if (!countClick() && hopY <= 0.001 && face.target === 0) hopV = 0.06; });
   addEventListener('zol:egg', () => { egg.visible = true; eggS.on = true; eggS.t = 0; if (hopY <= 0.001) hopV = 0.05; });
 
   let visible = true, running = false, intro = 0, nextBlink = 2, blinkT = -1;
@@ -214,7 +216,7 @@ function start() {
     running = true;
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
 
-    if (performance.now() - lastMove > 4000) { look.tx = Math.sin(t * 0.5) * 0.45; look.ty = Math.sin(t * 0.37) * 0.15 - 0.05; }
+    if (!paused() && performance.now() - lastMove > 4000) { look.tx = Math.sin(t * 0.5) * 0.45; look.ty = Math.sin(t * 0.37) * 0.15 - 0.05; }
     const k = 1 - Math.pow(0.0015, dt);          // frame-rate independent easing
     look.x += (look.tx - look.x) * k; look.y += (look.ty - look.y) * k;
 
@@ -225,7 +227,7 @@ function start() {
     pupils.forEach((p, i) => { p.position.x = (i ? 0.205 : -0.205) + lx * 0.03; p.position.y = 0.075 - ly * 0.022 + face.a * 0.02; });
 
     // blink
-    if (t > nextBlink && blinkT < 0) blinkT = 0;
+    if (!paused() && t > nextBlink && blinkT < 0) blinkT = 0;
     let blink = 0;
     if (blinkT >= 0) { blinkT += dt; blink = Math.sin(Math.min(blinkT / 0.16, 1) * Math.PI); if (blinkT > 0.16) { blinkT = -1; blink = 0; nextBlink = t + 2.5 + Math.random() * 3; } }
     setFace(face.a, blink);
@@ -235,8 +237,9 @@ function start() {
     intro = Math.min(1, intro + dt * 1.4);
     const e = 1 + 2.2 * Math.pow(intro - 1, 3) + 1.2 * Math.pow(intro - 1, 2);   // back-out overshoot
     root.scale.setScalar(0.6 + 0.4 * e);
-    root.position.y = baseY + hopY + Math.sin(t * 1.6) * 0.025;
-    body.scale.y = 1 + Math.sin(t * 1.6) * 0.006;
+    const breathe = paused() ? 0 : Math.sin(t * 1.6);   // breathing stops while motion is paused
+    root.position.y = baseY + hopY + breathe * 0.025;
+    body.scale.y = 1 + breathe * 0.006;
 
     // easter egg: boing out on a spring, wobble, then tuck back in
     if (egg.visible) {

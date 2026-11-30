@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js'); try { if (localStorage.getItem('zol-motion') === 'off') document.documentElement.classList.add('motion-off'); } catch (e) {}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muhamad Zolfahmizal | Fullstack &amp; Mobile Developer</title>
@@ -42,9 +42,17 @@
   .logo { display: inline-flex; align-items: center; min-height: 44px; font: 700 20px/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
   .logo span { color: var(--accent); }
   .nav ul { display: flex; gap: 4px; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--line); border-radius: 999px; background: rgba(7,8,11,.7); }
-  .nav ul a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s; }
-  .nav ul a:hover { background: var(--text); color: var(--ink); }
-  @media (max-width: 360px) { .nav ul a { padding: 0 10px; font-size: 13px; } }
+  .nav ul a, .nav .motion { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s; }
+  .nav ul a:hover, .nav .motion:hover { background: var(--text); color: var(--ink); }
+  .nav .right { display: flex; align-items: center; gap: 8px; }
+  .nav .motion { justify-content: center; width: 44px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: rgba(7,8,11,.7); color: var(--text); cursor: pointer; }
+  .nav .motion:active { opacity: .7; }
+  .nav .motion svg { width: 16px; height: 16px; }
+  .nav .motion .play { display: none; }
+  .motion-off .nav .motion .pause { display: none; }
+  .motion-off .nav .motion .play { display: block; }
+  @media (max-width: 400px) { .nav ul a { padding: 0 9px; font-size: 13px; } .nav ul { gap: 0; } .nav .right { gap: 4px; } }
+  @media (max-width: 350px) { .logo { font-size: 17px; } .nav ul a { padding: 0 7px; } }
 
   /* moving contour map behind everything */
   .contours { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none;
@@ -57,7 +65,9 @@
   .hero > .mono { margin: 0 0 8px; text-align: center; }
   .hero > .mono i { display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
   .stage { position: relative; display: grid; justify-items: center; }
-  .avatar { position: relative; z-index: 1; width: min(620px, 100%); height: clamp(300px, 50vh, 520px); cursor: grab; touch-action: pan-y; }
+  .avatar { position: relative; z-index: 1; width: min(620px, 100%); height: clamp(300px, 50vh, 520px); touch-action: pan-y; }
+  .poke { position: absolute; left: 25%; right: 25%; top: 4%; bottom: 4%; z-index: 2; padding: 0; border: 0; border-radius: 40px; background: none; cursor: pointer; }
+  .poke:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
   .avatar canvas { display: block; width: 100%; height: 100%; }
   .avatar-hint { position: absolute; right: 4%; top: 22%; margin: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(7,8,11,.7); transition: opacity .6s; pointer-events: none; }
   .avatar-hint.gone { opacity: 0; }
@@ -133,10 +143,10 @@
   .map .land path { fill: rgba(238,241,245,.045); stroke: rgba(238,241,245,.16); stroke-width: 1; stroke-linejoin: round; }
   .map .land .home { fill: rgba(255,90,79,.07); stroke: rgba(255,90,79,.3); }
   .map .land .tha { fill: rgba(238,241,245,.02); stroke: rgba(238,241,245,.1); }
-  .map .land-l text { fill: rgba(238,241,245,.32); font: 400 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-  .map .credit { fill: rgba(238,241,245,.3); font: 400 10px var(--mono); }
+  .map .land-l text { fill: rgba(238,241,245,.6); font: 400 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .map .credit { fill: rgba(238,241,245,.6); font: 400 11px var(--mono); }
   .map .grat { stroke: rgba(238,241,245,.06); }
-  .map .grat-l { fill: rgba(238,241,245,.3); font: 400 12px var(--mono); letter-spacing: .1em; }
+  .map .grat-l { fill: rgba(238,241,245,.6); font: 400 12px var(--mono); letter-spacing: .1em; }
   .map .ghost { stroke: rgba(238,241,245,.18); }
   .map .leg { stroke: var(--accent); }
   .map .town circle.dot { fill: var(--ink); stroke: rgba(238,241,245,.35); stroke-width: 2; transition: stroke .3s, fill .3s; }
@@ -173,7 +183,7 @@
   .reel-count .now { color: var(--text); font-variant-numeric: tabular-nums; }
   .track { display: grid; gap: 16px; width: min(1200px, 100% - 40px); margin: 0 auto; padding: 0; list-style: none; }
   .card { display: flex; flex-direction: column; padding: 28px; border-radius: 28px; background: var(--card); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
-  .card-top { display: flex; justify-content: space-between; gap: 12px; }
+  .card-top { display: flex; justify-content: space-between; gap: 12px; text-transform: none; letter-spacing: .02em; }
   .card .art { width: 56px; height: 56px; margin: 22px 0 18px; color: var(--accent); }
   .card h3 { margin: 0 0 10px; font: 700 clamp(30px, 3vw, 44px)/1 var(--display); letter-spacing: -.03em; }
   .card .pitch { margin: 0; font-size: 17px; }
@@ -196,12 +206,16 @@
   }
 
   /* toolbox */
-  .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 44px; }
-  .group { padding: 26px; border-radius: 28px; background: var(--card); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
-  .group h3 { margin: 0 0 10px; font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-  .group p { margin: 0; }
-  @media (max-width: 899px) { .groups { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 599px) { .groups { grid-template-columns: 1fr; } }
+  .stack { margin-top: 44px; padding: clamp(24px, 4vw, 40px); border-radius: 28px; background: var(--card); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .stack h3 { margin: 0 0 12px; font: 600 14px/1 var(--display); color: var(--accent); letter-spacing: .02em; }
+  .stack p { margin: 0; max-width: 24ch; font: 700 clamp(28px, 3.6vw, 48px)/1.08 var(--display); letter-spacing: -.03em; }
+  .rest { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin: 36px 0 0; }
+  .rest > div { padding-top: 16px; border-top: 1px solid var(--line); }
+  .rest dt { font: 600 15px/1.3 var(--display); }
+  .rest dd { margin: 8px 0 0; color: var(--mute); font-size: 15px; }
+  @media (max-width: 1000px) { .rest { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .rest { grid-template-columns: repeat(2, 1fr); gap: 22px; } }
+  @media (max-width: 380px) { .rest { grid-template-columns: 1fr; } }
 
   /* contact */
   .contact { text-align: center; }
@@ -220,7 +234,9 @@
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
   /* easter egg */
-  .egg-btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .egg-btn { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; margin: -12px -10px -12px -14px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: color .2s; }
+  .egg-btn:hover { color: var(--accent); }
+  .egg-btn:active { opacity: .6; }
   .egg { width: min(360px, calc(100% - 32px)); padding: 28px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); color: var(--text); overflow: hidden; }
   .egg::backdrop { background: rgba(5,6,8,.72); }
   .egg form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; }
@@ -254,11 +270,17 @@
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top">zolf<span>.</span>dev</a>
+    <div class="right">
     <ul>
       <li><a href="#path">Path</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="motion" type="button" id="motion" aria-pressed="false" aria-label="Pause motion">
+      <svg class="pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+      <svg class="play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/></svg>
+    </button>
+    </div>
   </div>
 </nav>
 
@@ -266,8 +288,9 @@
   <header class="hero wrap">
     <p class="mono"><i aria-hidden="true"></i>Open to internships &amp; junior roles · Perak, MY</p>
     <div class="stage">
-      <div class="avatar" role="img" aria-label="A 3D cartoon of Zol in a green blazer and glasses that turns to look at your cursor">
-        <canvas></canvas>
+      <div class="avatar">
+        <canvas role="img" aria-label="A 3D cartoon of Zol in a green blazer and glasses that turns to look at your cursor"></canvas>
+        <button class="poke" type="button" aria-label="Poke Zol"></button>
         <p class="avatar-bubble" role="status" hidden>Alright, the code is 6767.</p>
         <p class="avatar-hint mono" aria-hidden="true">Move your cursor ↖</p>
       </div>
@@ -447,14 +470,17 @@
   <section class="sec wrap" id="skills" aria-labelledby="skills-h">
     <p class="sec-label mono">04 · Toolbox</p>
     <h2 id="skills-h" data-reveal>What I work with</h2>
-    <div class="groups">
-      <div class="group" data-reveal style="--i:0"><h3>Fullstack web</h3><p>Laravel, PHP, Blade, MySQL, HTML/CSS, JavaScript, Bootstrap</p></div>
-      <div class="group" data-reveal style="--i:1"><h3>Mobile</h3><p>Android, Java, Android Studio</p></div>
-      <div class="group" data-reveal style="--i:2"><h3>AI / LLM</h3><p>Gemini API, prompt engineering, RAG concepts</p></div>
-      <div class="group" data-reveal style="--i:3"><h3>Data &amp; backend</h3><p>Database design, SQL, REST APIs, C++</p></div>
-      <div class="group" data-reveal style="--i:4"><h3>Network &amp; systems</h3><p>TCP/IP, cloud basics, git, Windows admin, troubleshooting</p></div>
-      <div class="group" data-reveal style="--i:5"><h3>AI-assisted dev</h3><p>Claude Code, ChatGPT, GitHub Copilot</p></div>
+    <div class="stack" data-reveal>
+      <h3>Main stack</h3>
+      <p>Laravel, PHP and MySQL for the web; Java and Android Studio for mobile.</p>
     </div>
+    <dl class="rest">
+      <div data-reveal style="--i:0"><dt>Web front end</dt><dd>Blade, HTML/CSS, JavaScript, Bootstrap</dd></div>
+      <div data-reveal style="--i:1"><dt>AI / LLM</dt><dd>Gemini API, prompt engineering, RAG concepts</dd></div>
+      <div data-reveal style="--i:2"><dt>Data &amp; backend</dt><dd>Database design, SQL, REST APIs, C++</dd></div>
+      <div data-reveal style="--i:3"><dt>Network &amp; systems</dt><dd>TCP/IP, cloud basics, git, Windows admin, troubleshooting</dd></div>
+      <div data-reveal style="--i:4"><dt>AI-assisted dev</dt><dd>Claude Code, ChatGPT, GitHub Copilot</dd></div>
+    </dl>
   </section>
 
   <section class="sec wrap contact" id="contact" aria-labelledby="contact-h">
@@ -562,7 +588,8 @@
   addEventListener('resize', () => { resize(); draw(performance.now()); });
   if (still) return;   // one still frame for reduced motion
   let last = 0;
-  const loop = (t) => { if (t - last > 33) { last = t; draw(t); } requestAnimationFrame(loop); };   // about 30 fps; pauses in hidden tabs
+  const root = document.documentElement;
+  const loop = (t) => { if (t - last > 33 && !root.classList.contains('motion-off')) { last = t; draw(t); } requestAnimationFrame(loop); };   // about 30 fps; stops while motion is paused or the tab is hidden
   requestAnimationFrame(loop);
 })();
 </script>
@@ -579,6 +606,16 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
     targets.forEach((el) => io.observe(el));
   } else targets.forEach(reveal);
+
+  // Pause motion: freezes the contour map and the avatar's idle loop, and remembers the choice.
+  const motionBtn = document.getElementById('motion'), rootEl = document.documentElement;
+  const syncMotion = () => { const off = rootEl.classList.contains('motion-off'); motionBtn.setAttribute('aria-pressed', String(off)); motionBtn.setAttribute('aria-label', off ? 'Play motion' : 'Pause motion'); };
+  motionBtn.addEventListener('click', () => {
+    rootEl.classList.toggle('motion-off');
+    try { localStorage.setItem('zol-motion', rootEl.classList.contains('motion-off') ? 'off' : 'on'); } catch (e) {}
+    syncMotion();
+  });
+  syncMotion();
 
   // Copy email.
   const EMAIL = 'zolfkhairudin47@gmail.com', said = document.getElementById('said');

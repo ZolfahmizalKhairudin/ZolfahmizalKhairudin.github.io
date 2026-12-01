@@ -110,7 +110,7 @@ function start() {
   // light: soft fill, a white key, and the page's aqua and blue as rim lights
   scene.add(new THREE.HemisphereLight(0xe6eeff, 0x0a0b0e, 1.2));
   const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 4, 5); scene.add(key);
-  const rimA = new THREE.DirectionalLight(0xd4ff33, 3); rimA.position.set(-4, 2, -4); scene.add(rimA);
+  const rimA = new THREE.DirectionalLight(0xf3dfb6, 3); rimA.position.set(-4, 2, -4); scene.add(rimA);
   const rimB = new THREE.DirectionalLight(0x4fb3ff, 2); rimB.position.set(4, 1, -3); scene.add(rimB);
 
   // easter egg: a cartoon sausage tucked inside the bust until the secret code is entered

@@ -6,15 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muhamad Zolfahmizal | Fullstack &amp; Mobile Developer</title>
 <meta name="description" content="Portfolio of Muhamad Zolfahmizal Mohamad Khairudin, Computer Science student at UiTM building web, mobile, AI and IoT projects.">
-<meta name="theme-color" content="#0e1106">
+<meta name="theme-color" content="#0b1f17">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
-  html, body { background: #0e1106; }
+  html, body { background: #0b1f17; }
   :root {
-    --ink: #0e1106; --card: #181d0d; --text: #f2f4ea; --mute: #a7ad9a; --line: rgba(242,244,234,.13);
-    --accent: #d4ff33;
+    --ink: #0b1f17; --card: #133025; --text: #f4f1e8; --mute: #a9b8ae; --line: rgba(244,241,232,.14);
+    --accent: #f3dfb6;
     --display: "Mona Sans", "Segoe UI", system-ui, sans-serif;
     --serif: "Permanent Marker", "Comic Sans MS", cursive;
     --mono: "Mona Sans", "Segoe UI", system-ui, sans-serif;
@@ -37,15 +37,15 @@
 
   /* nav */
   .nav { position: fixed; inset: 0 0 auto; z-index: 30; }
-  .nav::before { content: ""; position: absolute; inset: 0 0 -28px; background: linear-gradient(var(--ink) 45%, rgba(7,8,11,0)); pointer-events: none; }
+  .nav::before { content: ""; position: absolute; inset: 0 0 -28px; background: linear-gradient(var(--ink) 45%, rgba(11,31,23,0)); pointer-events: none; }
   .nav .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; height: 72px; }
   .logo { display: inline-flex; align-items: center; min-height: 44px; font: 700 20px/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
   .logo span { color: var(--accent); }
-  .nav ul { display: flex; gap: 4px; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--line); border-radius: 999px; background: rgba(7,8,11,.7); }
+  .nav ul { display: flex; gap: 4px; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--line); border-radius: 999px; background: rgba(11,31,23,.75); }
   .nav ul a, .nav .motion { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s; }
   .nav ul a:hover, .nav .motion:hover { background: var(--text); color: var(--ink); }
   .nav .right { display: flex; align-items: center; gap: 8px; }
-  .nav .motion { justify-content: center; width: 44px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: rgba(7,8,11,.7); color: var(--text); cursor: pointer; }
+  .nav .motion { justify-content: center; width: 44px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: rgba(11,31,23,.75); color: var(--text); cursor: pointer; }
   .nav .motion:active { opacity: .7; }
   .nav .motion svg { width: 16px; height: 16px; }
   .nav .motion .play { display: none; }
@@ -69,7 +69,7 @@
   .poke { position: absolute; left: 25%; right: 25%; top: 4%; bottom: 4%; z-index: 2; padding: 0; border: 0; border-radius: 40px; background: none; cursor: pointer; }
   .poke:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
   .avatar canvas { display: block; width: 100%; height: 100%; }
-  .avatar-hint { position: absolute; right: 4%; top: 22%; margin: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(7,8,11,.7); transition: opacity .6s; pointer-events: none; }
+  .avatar-hint { position: absolute; right: 4%; top: 22%; margin: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(11,31,23,.75); transition: opacity .6s; pointer-events: none; }
   .avatar-hint.gone { opacity: 0; }
   .avatar-bubble { position: absolute; left: 60%; top: 4%; z-index: 3; max-width: 220px; margin: 0; padding: 12px 16px; border-radius: 18px 18px 18px 4px; background: var(--text); color: var(--ink); font: 700 15px/1.35 var(--display); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity: 0; transform: translateY(8px) scale(.9); transform-origin: 0 100%; transition: opacity .25s, transform .3s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
   .avatar-bubble::after { content: ""; position: absolute; left: -2px; bottom: -8px; border: 8px solid transparent; border-top-color: var(--text); border-left-color: var(--text); border-bottom: 0; border-right-width: 12px; }
@@ -141,7 +141,7 @@
   .steps ul li + li { margin-top: 4px; }
   .map { display: block; width: 100%; height: 100%; min-height: 0; }
   .map .land path { fill: rgba(238,241,245,.045); stroke: rgba(238,241,245,.16); stroke-width: 1; stroke-linejoin: round; }
-  .map .land .home { fill: rgba(212,255,51,.06); stroke: rgba(212,255,51,.3); }
+  .map .land .home { fill: rgba(243,223,182,.07); stroke: rgba(243,223,182,.32); }
   .map .land .tha { fill: rgba(238,241,245,.02); stroke: rgba(238,241,245,.1); }
   .map .land-l text { fill: rgba(238,241,245,.6); font: 400 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
   .map .credit { fill: rgba(238,241,245,.6); font: 400 11px var(--mono); }
@@ -261,7 +261,7 @@
     .egg.shake { animation: none; }
   }
 
-  /* ---------- lando-spirit theme: lime on olive-black, Mona Sans, marker accents ---------- */
+  /* ---------- lando-spirit theme: cream on forest green, Mona Sans, marker accents ---------- */
   .mono { font: 700 12px/1.4 var(--display); font-stretch: 125%; letter-spacing: .1em; }
   .serif { display: inline-block; font-family: var(--serif); font-style: normal; font-weight: 400; letter-spacing: 0; color: var(--accent); transform: rotate(-3deg); }
   h1, h2 { font-weight: 800; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.03em; }
@@ -299,12 +299,12 @@
   .tile:hover .go { background: var(--ink); color: var(--accent); transform: rotate(-45deg); }
   @media (max-width: 700px) { .tracks { grid-template-columns: 1fr; } }
 
-  /* contact: a lime block */
+  /* contact: a cream block */
   .contact { margin-top: clamp(56px, 7vw, 96px); padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 56px); border-radius: 40px; background: var(--accent); color: var(--ink); }
   .contact .sec-label, .contact .serif, .contact .said { color: var(--ink); }
-  .contact .lede { color: rgba(14,17,6,.78); }
+  .contact .lede { color: rgba(11,31,23,.8); }
   .contact .mail { background-image: linear-gradient(var(--ink), var(--ink)); }
-  .contact .btn { border-color: rgba(14,17,6,.3); color: var(--ink); }
+  .contact .btn { border-color: rgba(11,31,23,.3); color: var(--ink); }
   .contact .btn:hover { border-color: var(--ink); }
   .contact .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--accent); }
   .contact .btn.solid:hover { background: var(--text); border-color: var(--text); color: var(--ink); }
@@ -627,7 +627,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1;
     for (let k = 0; k < LEVELS; k++) {
       const L = 0.22 + k * 0.05, major = k % 3 === 0;
-      ctx.strokeStyle = major ? 'rgba(212,255,51,0.13)' : 'rgba(242,244,234,0.06)';
+      ctx.strokeStyle = major ? 'rgba(243,223,182,0.14)' : 'rgba(244,241,232,0.06)';
       ctx.beginPath();
       for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
         const a = field[j * cols + i], b = field[j * cols + i + 1], c = field[(j + 1) * cols + i + 1], d = field[(j + 1) * cols + i];

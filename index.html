@@ -173,7 +173,7 @@
   }
 
   /* the reel: projects slide past a focus line */
-  .js #work { height: 460svh; }
+  .js #work { height: 620svh; }
   .reel { padding: 96px 0 48px; }
   .reel-intro { width: min(1200px, 100% - 40px); margin: 0 auto 36px; }
   .reel-intro p:last-child { max-width: 380px; margin: 14px 0 0; color: var(--mute); }
@@ -192,6 +192,9 @@
   .card ul li + li { margin-top: 6px; }
   .card ul li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 1px; background: var(--accent); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 22px; }
+  .links { display: flex; gap: 18px; margin-top: 16px; }
+  .links a { font: 500 13px/1 var(--mono); color: var(--text); text-decoration: none; padding: 6px 0; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--out), color .2s; }
+  .links a:hover, .links a:focus-visible { color: var(--accent); background-size: 100% 1px; }
   .chips span { padding: 4px 10px; border: 1px solid var(--line); border-radius: 4px; font: 400 12px/1.3 var(--mono); }
   .js .reel { display: flex; flex-direction: column; justify-content: center; }
   .js .track { display: flex; gap: 24px; width: max-content; margin: 0; padding-left: max(20px, calc((100vw - 1200px) / 2)); will-change: transform; }
@@ -381,7 +384,7 @@
         <p class="about-text" data-reveal>I'm a Computer Science student at UiTM, moving from a Diploma into <em>Netcentric Computing</em>. I build fullstack web apps with Laravel and PHP, Android apps in Java, and features that use <em>Gemini</em> to make hard things simple. Before all that, I spent six months keeping an office's laptops, printers and networks running.</p>
         <p class="signature">Zol</p>
         <ul class="stats">
-          <li class="stat" data-reveal style="--i:0"><b>5+</b><span>projects across web, mobile, AI and IoT</span></li>
+          <li class="stat" data-reveal style="--i:0"><b>7+</b><span>projects across web, mobile, AI and IoT</span></li>
           <li class="stat" data-reveal style="--i:1"><b>2</b><span>UiTM programmes: Diploma, then B.Sc.</span></li>
           <li class="stat" data-reveal style="--i:2"><b>6</b><span>months as an IT Specialist intern</span></li>
         </ul>
@@ -390,7 +393,7 @@
   </section>
 
   <nav class="tracks wrap" aria-label="Explore">
-    <a class="tile" href="#work" data-reveal><div><span class="mono">On track</span><b>Project highlights</b><p>Five builds, from an AI contract reader to a flood sensor.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M5 3h8v8"/></svg></span></a>
+    <a class="tile" href="#work" data-reveal><div><span class="mono">On track</span><b>Project highlights</b><p>Seven builds, from an AI contract reader to a flood sensor.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M5 3h8v8"/></svg></span></a>
     <a class="tile" href="#path" data-reveal style="--i:1"><div><span class="mono">Off track</span><b>The route so far</b><p>Tapah, Ipoh, Arau: a diploma, an internship and a degree.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M5 3h8v8"/></svg></span></a>
   </nav>
 
@@ -471,23 +474,38 @@
       <div class="reel-intro">
         <p class="sec-label mono">On track</p>
         <h2 id="work-h">Projects <span class="serif">hall of fame</span></h2>
-        <p class="reel-count mono" aria-hidden="true"><span class="now">01</span> / 05<span class="bar"><span></span></span></p>
-        <p>A few favourites from many builds: an AI contract reader, a flood sensor, a hazard map and more.</p>
+        <p class="reel-count mono" aria-hidden="true"><span class="now">01</span> / 07<span class="bar"><span></span></span></p>
+        <p>A few favourites from many builds: an AI contract reader, a bill splitter, a flood sensor, a hazard map and more.</p>
       </div>
       <ol class="track">
         <li class="card">
-          <div class="card-top mono"><span>01 / 05</span><span>AI · Web</span></div>
+          <div class="card-top mono"><span>01 / 07</span><span>AI · Web · FYP</span></div>
           <svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M30 14h44l18 18v74H30z"/><path d="M74 14v18h18"/><path d="M42 48h36M42 60h36M42 72h20"/><circle cx="78" cy="84" r="13"/><path d="M88 94l12 12"/></svg>
           <h3>Plainsight</h3>
-          <p class="pitch">An AI legal agreement checker that explains contracts in plain language.</p>
+          <p class="pitch">An AI web app for reviewing, drafting and improving legal agreements, in plain language.</p>
           <ul>
-            <li>Highlights key clauses, risks and unclear terms.</li>
-            <li>Gemini summarises the contract so people without legal knowledge know what they're signing.</li>
+            <li>Upload a PDF, DOCX or TXT and get flagged clauses explained next to the original wording.</li>
+            <li>Chat with a saved analysis, draft new agreements and compare versions.</li>
+            <li>Reads scanned PDFs with English and Malay OCR.</li>
           </ul>
-          <div class="chips"><span>Gemini API</span><span>Prompt engineering</span><span>Web</span></div>
+          <div class="chips"><span>React</span><span>FastAPI</span><span>Gemini API</span><span>Supabase</span></div>
+          <div class="links"><a href="https://plainsight-e44x.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/ZolfahmizalKhairudin/plainsight" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a></div>
         </li>
         <li class="card">
-          <div class="card-top mono"><span>02 / 05</span><span>IoT · Web</span></div>
+          <div class="card-top mono"><span>02 / 07</span><span>AI · Web</span></div>
+          <svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M30 12h60v96l-10-8-10 8-10-8-10 8-10-8-10 8z"/><path d="M42 34h36M42 48h36M42 62h20"/><path d="M42 82h36"/><circle cx="72" cy="62" r="4" fill="currentColor"/></svg>
+          <h3>BayarHub</h3>
+          <p class="pitch">A mobile-first bill splitter for sharing the bill at the table.</p>
+          <ul>
+            <li>Split equally or by item; tax is shared in proportion to what each person spent.</li>
+            <li>Gemini reads receipt photos, with on-device Tesseract as the offline fallback.</li>
+            <li>28 currencies, mostly Asian, with cached daily rates; amounts always add up to the sen.</li>
+          </ul>
+          <div class="chips"><span>React</span><span>Vite</span><span>Gemini API</span><span>Vercel</span></div>
+          <div class="links"><a href="https://bayarhub.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/ZolfahmizalKhairudin/BayarHub" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a></div>
+        </li>
+        <li class="card">
+          <div class="card-top mono"><span>03 / 07</span><span>IoT · Web</span></div>
           <svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M10 84c12-8 22-8 33 0s22 8 34 0 22-8 33 0"/><path d="M10 100c12-8 22-8 33 0s22 8 34 0 22-8 33 0"/><rect x="50" y="14" width="20" height="40" rx="4"/><path d="M60 54v16"/><path d="M38 26a26 26 0 000 20M82 26a26 26 0 010 20"/></svg>
           <h3>AquaAlert</h3>
           <p class="pitch">An ESP32 flood detection and monitoring system with a live dashboard.</p>
@@ -499,18 +517,31 @@
           <div class="chips"><span>ESP32</span><span>PHP</span><span>MySQL</span><span>AJAX</span></div>
         </li>
         <li class="card">
-          <div class="card-top mono"><span>03 / 05</span><span>Mobile</span></div>
+          <div class="card-top mono"><span>04 / 07</span><span>Mobile</span></div>
           <svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M60 108s30-32 30-56a30 30 0 10-60 0c0 24 30 56 30 56z"/><path d="M60 34l14 26H46z"/></svg>
           <h3>Hazpin</h3>
           <p class="pitch">A crowdsourced app to report and pin hazards on an interactive map.</p>
           <ul>
-            <li>Pin potholes, fallen trees or floods with a photo and location.</li>
-            <li>Upvotes and verification keep reports current; reports sync in real time.</li>
+            <li>Pin potholes, fallen trees or floods at your GPS location on an OpenStreetMap map.</li>
+            <li>The Android app talks to a PHP and MySQL API; a web admin page lists every report.</li>
           </ul>
-          <div class="chips"><span>Android</span><span>Java</span><span>Maps</span><span>Realtime DB</span></div>
+          <div class="chips"><span>Android</span><span>Java</span><span>PHP</span><span>MySQL</span><span>OpenStreetMap</span></div>
+          <div class="links"><a href="https://github.com/ZolfahmizalKhairudin/HazPin" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a></div>
         </li>
         <li class="card">
-          <div class="card-top mono"><span>04 / 05</span><span>Web</span></div>
+          <div class="card-top mono"><span>05 / 07</span><span>Web · Tool</span></div>
+          <svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><rect x="22" y="22" width="76" height="76" rx="18"/><path d="M98 70L70 98"/><path d="M46 56v8M56 50v20M66 54v12M76 58v4"/></svg>
+          <h3>SoundSticker Studio</h3>
+          <p class="pitch">Turns a video clip into a WhatsApp sound sticker and sends it to your own chat.</p>
+          <ul>
+            <li>Pick up to 10 s, crop freely, and FFmpeg compresses it to WhatsApp's WebP and Opus limits.</li>
+            <li>Links to WhatsApp by QR or pairing code; sticker packs, history and an optional PIN lock.</li>
+          </ul>
+          <div class="chips"><span>Node.js</span><span>FFmpeg</span><span>JavaScript</span><span>Docker</span></div>
+          <div class="links"><a href="https://github.com/ZolfahmizalKhairudin/soundsticker-studio" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a></div>
+        </li>
+        <li class="card">
+          <div class="card-top mono"><span>06 / 07</span><span>Web</span></div>
           <svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><rect x="16" y="20" width="22" height="22" rx="5"/><rect x="49" y="20" width="22" height="22" rx="5" fill="currentColor" fill-opacity=".3"/><rect x="82" y="20" width="22" height="22" rx="5"/><rect x="16" y="56" width="22" height="22" rx="5" fill="currentColor" fill-opacity=".3"/><rect x="49" y="56" width="22" height="22" rx="5"/><rect x="82" y="56" width="22" height="22" rx="5"/><path d="M16 100h88"/></svg>
           <h3>Libraseat</h3>
           <p class="pitch">A seat booking system for a university library.</p>
@@ -521,14 +552,15 @@
           <div class="chips"><span>PHP</span><span>MySQL</span><span>Auth</span></div>
         </li>
         <li class="card">
-          <div class="card-top mono"><span>05 / 05</span><span>Web</span></div>
+          <div class="card-top mono"><span>07 / 07</span><span>Mobile</span></div>
           <svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><ellipse cx="60" cy="40" rx="34" ry="12"/><path d="M26 40v14c0 7 15 12 34 12s34-5 34-12V40"/><path d="M26 54v14c0 7 15 12 34 12s34-5 34-12V54"/><path d="M26 68v14c0 7 15 12 34 12s34-5 34-12V68"/></svg>
           <h3>Gold Zakat Calculator</h3>
           <p class="pitch">Works out zakat on gold from weight, gold price and nisab, following JAKIM guidelines.</p>
           <ul>
             <li>Simple inputs with validation, and a clear breakdown of every step.</li>
           </ul>
-          <div class="chips"><span>JavaScript</span><span>Validation</span></div>
+          <div class="chips"><span>Android</span><span>Java</span><span>Validation</span></div>
+          <div class="links"><a href="https://github.com/ZolfahmizalKhairudin/Gold-Zakat-Calculator" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a></div>
         </li>
       </ol>
     </div>
@@ -542,9 +574,9 @@
       <p>Laravel, PHP and MySQL for the web; Java and Android Studio for mobile.</p>
     </div>
     <dl class="rest">
-      <div data-reveal style="--i:0"><dt>Web front end</dt><dd>Blade, HTML/CSS, JavaScript, Bootstrap</dd></div>
+      <div data-reveal style="--i:0"><dt>Web front end</dt><dd>React, Vite, Blade, HTML/CSS, JavaScript, Bootstrap</dd></div>
       <div data-reveal style="--i:1"><dt>AI / LLM</dt><dd>Gemini API, prompt engineering, RAG concepts</dd></div>
-      <div data-reveal style="--i:2"><dt>Data &amp; backend</dt><dd>Database design, SQL, REST APIs, C++</dd></div>
+      <div data-reveal style="--i:2"><dt>Data &amp; backend</dt><dd>Database design, SQL, REST APIs, FastAPI, Node.js, Supabase, C++</dd></div>
       <div data-reveal style="--i:3"><dt>Network &amp; systems</dt><dd>TCP/IP, cloud basics, git, Windows admin, troubleshooting</dd></div>
       <div data-reveal style="--i:4"><dt>AI-assisted dev</dt><dd>Claude Code, ChatGPT, GitHub Copilot</dd></div>
     </dl>
@@ -558,6 +590,7 @@
     <div class="btns">
       <button class="btn solid" type="button" id="copy">Copy email</button>
       <a class="btn" href="https://www.linkedin.com/in/zolfahmizalkhairudin/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      <a class="btn" href="https://github.com/ZolfahmizalKhairudin" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
       <a class="btn" href="tel:+60103672841">+60 10-367 2841</a>
     </div>
     <p class="said" id="said" aria-live="polite"></p>
